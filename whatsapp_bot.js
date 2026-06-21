@@ -446,7 +446,7 @@ client.on('message', async msg => {
       if (reply.length <= maxLen) {
         await msg.reply(prefix + reply);
       } else {
-        const chunks = reply.match(new RegExp(`[\\s\\S]{1,${maxLen}}(\\s|$)`, 'g')) || [reply];
+        const chunks = reply.match(new RegExp(`[\\s\\S]{1,${maxLen}}(\\s|$)|[\\s\\S]{1,${maxLen}}`, 'g')) || [reply];
         for (let i = 0; i < chunks.length; i++) {
           await msg.reply((i === 0 ? prefix : '') + `[${i + 1}/${chunks.length}]\n` + chunks[i].trim());
         }
